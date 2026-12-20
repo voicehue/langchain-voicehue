@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-voicehue"
+version = "0.1.0"
+description = "Standard text-to-speech tool for LangChain with MP3 artifacts and VoiceHue quota checks"
+authors = [{name = "VoiceHue", email = "support@voicehue.com"}]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["langchain-core>=1.0,<2", "httpx>=0.28,<1", "pydantic>=2.7,<3"]
+keywords = ["langchain", "tts", "voicehue", "speech"]
+
+[project.urls]
+Homepage = "https://voicehue.com/developers"
+Repository = "https://github.com/voicehue/langchain-voicehue"
+Issues = "https://github.com/voicehue/langchain-voicehue/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,28 @@
+name: Publish reviewed distribution to PyPI
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'voicehue/langchain-voicehue' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download the reviewed release and verify its digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release download v0.1.0 --repo voicehue/langchain-voicehue --dir dist \
+            --pattern langchain_voicehue-0.1.0-py3-none-any.whl \
+            --pattern langchain_voicehue-0.1.0.tar.gz
+          cd dist
+          sha256sum --check <<'SUMS'
+          844f2429d6532f77650337e05f9c348662c2989d0776a10344c291b7021fc56d  langchain_voicehue-0.1.0-py3-none-any.whl
+          f2364240e67ef26a2ef2e53e7ca0b01cec6079f215769562a3bfa09e004f0d96  langchain_voicehue-0.1.0.tar.gz
+          SUMS
+      - name: Publish through PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
